@@ -71,7 +71,13 @@ private fun NovaPhotoApp() {
     var message by remember { mutableStateOf("مرحبا! أنا NOVA AI. اختار صورة وقل لي شنو بغيتي نبدل.") }
     var saving by remember { mutableStateOf(false) }
     val accent = if (blueTheme) blue else red
-    val picker = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->\n        if (uri != null) {\n            runCatching { context.contentResolver.takePersistableUriPermission(uri, android.content.Intent.FLAG_GRANT_READ_URI_PERMISSION) }\n            photo = uri; filter = "Original"; brightness = 0f; contrast = 1f\n            message = "تم اختيار الصورة. دابا تقدر تعدلها."\n        }\n    }
+    val picker = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
+        if (uri != null) {
+            runCatching { context.contentResolver.takePersistableUriPermission(uri, android.content.Intent.FLAG_GRANT_READ_URI_PERMISSION) }
+            photo = uri; filter = "Original"; brightness = 0f; contrast = 1f
+            message = "تم اختيار الصورة. دابا تقدر تعدلها."
+        }
+    }
 
     fun presetFor(text: String): String {
         val q = text.lowercase()
