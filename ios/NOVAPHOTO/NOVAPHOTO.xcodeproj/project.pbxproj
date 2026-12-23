@@ -1,0 +1,26 @@
+// !$*UTF8*$!
+{
+  archiveVersion = 1;
+  classes = {};
+  objectVersion = 56;
+  objects = {
+    A10000000000000000000001 = {isa = PBXProject; attributes = {BuildIndependentTargetsInParallel = 1; LastUpgradeCheck = 1600;}; buildConfigurationList = A10000000000000000000010; compatibilityVersion = "Xcode 14.0"; developmentRegion = en; hasScannedForEncodings = 0; knownRegions = (en, Base,); mainGroup = A10000000000000000000002; productRefGroup = A10000000000000000000004; projectDirPath = ""; projectRoot = ""; targets = (A10000000000000000000005,);};
+    A10000000000000000000002 = {isa = PBXGroup; children = (A10000000000000000000003, A10000000000000000000004,); sourceTree = "<group>";};
+    A10000000000000000000003 = {isa = PBXGroup; children = (A10000000000000000000011, A10000000000000000000012,); path = App; sourceTree = "<group>";};
+    A10000000000000000000004 = {isa = PBXGroup; children = (A10000000000000000000006,); name = Products; sourceTree = "<group>";};
+    A10000000000000000000005 = {isa = PBXNativeTarget; buildConfigurationList = A10000000000000000000013; buildPhases = (A10000000000000000000008, A10000000000000000000009,); buildRules = (); dependencies = (); name = NOVAPHOTO; productName = NOVAPHOTO; productReference = A10000000000000000000006; productType = "com.apple.product-type.application";};
+    A10000000000000000000006 = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = NOVAPHOTO.app; sourceTree = BUILT_PRODUCTS_DIR;};
+    A10000000000000000000008 = {isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = (A10000000000000000000014,); runOnlyForDeploymentPostprocessing = 0;};
+    A10000000000000000000009 = {isa = PBXResourcesBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0;};
+    A10000000000000000000010 = {isa = XCConfigurationList; buildConfigurations = (A10000000000000000000015, A10000000000000000000016,); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release;};
+    A10000000000000000000011 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NOVAPHOTOApp.swift; sourceTree = "<group>";};
+    A10000000000000000000012 = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = ../Info.plist; sourceTree = "<group>";};
+    A10000000000000000000013 = {isa = XCConfigurationList; buildConfigurations = (A10000000000000000000017, A10000000000000000000018,); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release;};
+    A10000000000000000000014 = {isa = PBXBuildFile; fileRef = A10000000000000000000011;};
+    A10000000000000000000015 = {isa = XCBuildConfiguration; buildSettings = {IPHONEOS_DEPLOYMENT_TARGET = 16.0; SDKROOT = iphoneos; SWIFT_VERSION = 5.0;}; name = Debug;};
+    A10000000000000000000016 = {isa = XCBuildConfiguration; buildSettings = {IPHONEOS_DEPLOYMENT_TARGET = 16.0; SDKROOT = iphoneos; SWIFT_VERSION = 5.0;}; name = Release;};
+    A10000000000000000000017 = {isa = XCBuildConfiguration; buildSettings = {CODE_SIGNING_ALLOWED = NO; GENERATE_INFOPLIST_FILE = NO; INFOPLIST_FILE = ../Info.plist; PRODUCT_BUNDLE_IDENTIFIER = com.novaphoto.editor; PRODUCT_NAME = NOVAPHOTO; TARGETED_DEVICE_FAMILY = "1,2"; SWIFT_VERSION = 5.0; IPHONEOS_DEPLOYMENT_TARGET = 16.0;}; name = Debug;};
+    A10000000000000000000018 = {isa = XCBuildConfiguration; buildSettings = {CODE_SIGNING_ALLOWED = NO; GENERATE_INFOPLIST_FILE = NO; INFOPLIST_FILE = ../Info.plist; PRODUCT_BUNDLE_IDENTIFIER = com.novaphoto.editor; PRODUCT_NAME = NOVAPHOTO; TARGETED_DEVICE_FAMILY = "1,2"; SWIFT_VERSION = 5.0; IPHONEOS_DEPLOYMENT_TARGET = 16.0;}; name = Release;};
+  };
+  rootObject = A10000000000000000000001;
+}
