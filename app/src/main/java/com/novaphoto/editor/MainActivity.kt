@@ -34,11 +34,6 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import androidx.credentials.CredentialManager
-import androidx.credentials.GetCredentialRequest
-import androidx.credentials.CustomCredential
-import com.google.android.libraries.identity.googleid.GetGoogleIdOption
-import com.google.android.libraries.identity.googleid.GoogleIdTokenCredential
 import coil.compose.AsyncImage
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -60,8 +55,6 @@ private fun NovaPhotoApp() {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
     val prefs = remember { context.getSharedPreferences("nova_photo", 0) }
-    var signedIn by remember { mutableStateOf(true) }
-    var userLabel by remember { mutableStateOf("ضيف") }
     var blueTheme by remember { mutableStateOf(prefs.getBoolean("blue_theme", false)) }
     var photo by remember { mutableStateOf<Uri?>(null) }
     var filter by remember { mutableStateOf("Original") }
@@ -110,52 +103,20 @@ private fun NovaPhotoApp() {
 
     MaterialTheme(colorScheme = darkColorScheme(primary = accent, background = ink, surface = Color(0xFF171923))) {
         Box(Modifier.fillMaxSize().background(Brush.verticalGradient(listOf(ink, Color(0xFF21101C), Color(0xFF08172D))))) {
-            if (!signedIn) {
-                Column(Modifier.fillMaxSize().padding(26.dp), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.Center) {
-                    Box(Modifier.fillMaxWidth().height(210.dp).background(Brush.linearGradient(listOf(Color(0xFF250C1A), Color(0xFF101A35))), RoundedCornerShape(28.dp)), contentAlignment = Alignment.Center) {
-                        Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                            Icon(Icons.Default.PhotoCamera, null, tint = red, modifier = Modifier.size(58.dp))
-                            Text("NOVA PHOTO", color = Color.White, style = MaterialTheme.typography.headlineLarge, fontWeight = FontWeight.Black)
-                            Text("CREATE • EDIT • INSPIRE", color = Color.LightGray, style = MaterialTheme.typography.labelMedium)
-                        }
-                    }
-                    Spacer(Modifier.height(30.dp))
-                    Text("مرحبا بك في NOVA PHOTO", color = Color.White, style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
-                    Text("سجل الدخول بحساب Google للبدء", color = Color.LightGray, modifier = Modifier.padding(top = 8.dp, bottom = 22.dp))
-                    Button(onClick = {
-                        scope.launch {
-                            try {
-                                val option = GetGoogleIdOption.Builder().setFilterByAuthorizedAccounts(false)
-                                    .setServerClientId(context.getString(com.novaphoto.editor.R.string.google_web_client_id))
-                                    .setAutoSelectEnabled(false).build()
-                                val request = GetCredentialRequest.Builder().addCredentialOption(option).build()
-                                val result = CredentialManager.create(context).getCredential(context, request)
-                                val credential = result.credential
-                                if (credential is CustomCredential && credential.type == GoogleIdTokenCredential.TYPE_GOOGLE_ID_TOKEN_CREDENTIAL) {
-                                    val google = GoogleIdTokenCredential.createFrom(credential.data)
-                                    userLabel = google.displayName ?: google.id
-                                    prefs.edit().putBoolean("signed_in", true).putString("user_label", userLabel).apply()
-                                    signedIn = true
-                                } else message = "تعذر قراءة حساب Google. حاول مرة أخرى."
-                            } catch (_: Exception) {
-                                message = "تعذر تسجيل الدخول. أضف Google Web Client ID في إعدادات المشروع."
-                            }
-                        }
-                    }, modifier = Modifier.fillMaxWidth().height(54.dp), colors = ButtonDefaults.buttonColors(containerColor = Color.White, contentColor = Color.Black), shape = RoundedCornerShape(16.dp)) {
-                        Icon(Icons.Default.AccountCircle, null); Spacer(Modifier.width(10.dp)); Text("Sign in with Google", fontWeight = FontWeight.Bold)
-                    }
-                    Text(message, color = Color.LightGray, modifier = Modifier.padding(top = 16.dp))
-                    Text("يلزم إعداد Google OAuth Web Client ID لتفعيل الدخول.", color = Color.Gray, style = MaterialTheme.typography.bodySmall, modifier = Modifier.padding(top = 8.dp))
-                }
-            } else {
-                Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 18.dp, vertical = 16.dp)) {
-                    Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth()) {
-                        Column(Modifier.weight(1f)) {
-                            Text("NOVA PHOTO", color = Color.White, style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Black)
-                            Text("أهلاً، $userLabel", color = Color.LightGray, style = MaterialTheme.typography.bodySmall)
-                        }
-                        IconButton(onClick = { blueTheme = !blueTheme; prefs.edit().putBoolean("blue_theme", blueTheme).apply() }) { Icon(Icons.Default.Palette, "تغيير الألوان", tint = accent) }
 
+                Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 18.dp, vertical = 16.dp)) {
+                    Card(modifier = Modifier.fillMaxWidth(), shape = RoundedCornerShape(22.dp), colors = CardDefaults.cardColors(containerColor = Color(0xFF171923))) {
+                        Row(modifier = Modifier.fillMaxWidth().padding(16.dp), verticalAlignment = Alignment.CenterVertically) {
+                            Box(modifier = Modifier.size(54.dp).background(Brush.linearGradient(listOf(red, Color(0xFF8B102D))), RoundedCornerShape(16.dp)), contentAlignment = Alignment.Center) {
+                                Icon(Icons.Default.PhotoCamera, null, tint = Color.White, modifier = Modifier.size(30.dp))
+                            }
+                            Spacer(Modifier.width(12.dp))
+                            Column(Modifier.weight(1f)) {
+                                Text("NOVA PHOTO", color = Color.White, style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Black)
+                                Text("مرحباً بك في مساحة الإبداع", color = Color.LightGray, style = MaterialTheme.typography.bodySmall)
+                            }
+                            IconButton(onClick = { blueTheme = !blueTheme; prefs.edit().putBoolean("blue_theme", blueTheme).apply() }) { Icon(Icons.Default.Palette, "تغيير الألوان", tint = accent) }
+                        }
                     }
                     Spacer(Modifier.height(16.dp))
                     Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
