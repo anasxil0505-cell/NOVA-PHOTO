@@ -60,8 +60,8 @@ private fun NovaPhotoApp() {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
     val prefs = remember { context.getSharedPreferences("nova_photo", 0) }
-    var signedIn by remember { mutableStateOf(prefs.getBoolean("signed_in", false)) }
-    var userLabel by remember { mutableStateOf(prefs.getString("user_label", "") ?: "") }
+    var signedIn by remember { mutableStateOf(true) }
+    var userLabel by remember { mutableStateOf("ضيف") }
     var blueTheme by remember { mutableStateOf(prefs.getBoolean("blue_theme", false)) }
     var photo by remember { mutableStateOf<Uri?>(null) }
     var filter by remember { mutableStateOf("Original") }
@@ -71,7 +71,7 @@ private fun NovaPhotoApp() {
     var message by remember { mutableStateOf("مرحبا! أنا NOVA AI. اختار صورة وقل لي شنو بغيتي نبدل.") }
     var saving by remember { mutableStateOf(false) }
     val accent = if (blueTheme) blue else red
-    val picker = rememberLauncherForActivityResult(ActivityResultContracts.GetContent()) { uri -> photo = uri; filter = "Original"; brightness = 0f; contrast = 1f }
+    val picker = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->\n        if (uri != null) {\n            runCatching { context.contentResolver.takePersistableUriPermission(uri, android.content.Intent.FLAG_GRANT_READ_URI_PERMISSION) }\n            photo = uri; filter = "Original"; brightness = 0f; contrast = 1f\n            message = "تم اختيار الصورة. دابا تقدر تعدلها."\n        }\n    }
 
     fun presetFor(text: String): String {
         val q = text.lowercase()
@@ -149,12 +149,12 @@ private fun NovaPhotoApp() {
                             Text("أهلاً، $userLabel", color = Color.LightGray, style = MaterialTheme.typography.bodySmall)
                         }
                         IconButton(onClick = { blueTheme = !blueTheme; prefs.edit().putBoolean("blue_theme", blueTheme).apply() }) { Icon(Icons.Default.Palette, "تغيير الألوان", tint = accent) }
-                        IconButton(onClick = { prefs.edit().clear().apply(); signedIn = false; userLabel = "" }) { Icon(Icons.Default.Logout, "تسجيل الخروج", tint = Color.LightGray) }
+
                     }
                     Spacer(Modifier.height(16.dp))
                     Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                        Button(onClick = { picker.launch("image/*") }, modifier = Modifier.weight(1f), colors = ButtonDefaults.buttonColors(containerColor = accent)) {
-                            Icon(Icons.Default.AddPhotoAlternate, null); Spacer(Modifier.width(6.dp)); Text("اختار صورة")
+                        Button(onClick = { picker.launch(arrayOf("image/*")) }, modifier = Modifier.weight(1f), colors = ButtonDefaults.buttonColors(containerColor = accent)) {
+                            Icon(Icons.Default.AddPhotoAlternate, null); Spacer(Modifier.width(6.dp)); Text("إضافة صورة")
                         }
                         OutlinedButton(onClick = { blueTheme = !blueTheme; prefs.edit().putBoolean("blue_theme", blueTheme).apply() }, modifier = Modifier.weight(1f)) { Text(if (blueTheme) "أحمر + أزرق" else "أحمر + أسود") }
                     }
@@ -166,7 +166,7 @@ private fun NovaPhotoApp() {
                             Column(horizontalAlignment = Alignment.CenterHorizontally) {
                                 Icon(Icons.Default.AddAPhoto, null, tint = accent, modifier = Modifier.size(54.dp))
                                 Text("صورتك غادي تبان هنا", color = Color.White, modifier = Modifier.padding(top = 12.dp))
-                                Text("اختار صورة باش تبدا التعديل", color = Color.LightGray, style = MaterialTheme.typography.bodySmall)
+                                Text("اضغط على إضافة صورة من هاتفك", color = Color.LightGray, style = MaterialTheme.typography.bodySmall)
                             }
                         }
                     }
