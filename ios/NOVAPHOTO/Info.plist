@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>CFBundleDisplayName</key><string>NOVA PHOTO</string>
+    <key>CFBundleIdentifier</key><string>com.novaphoto.editor</string>
+    <key>CFBundleName</key><string>NOVAPHOTO</string>
+    <key>CFBundlePackageType</key><string>APPL</string>
+    <key>CFBundleShortVersionString</key><string>1.0</string>
+    <key>CFBundleVersion</key><string>1</string>
+    <key>LSRequiresIPhoneOS</key><true/>
+    <key>UILaunchScreen</key><dict/>
+    <key>UIRequiredDeviceCapabilities</key><array><string>arm64</string></array>
+    <key>NSPhotoLibraryUsageDescription</key><string>يحتاج NOVA PHOTO إلى الوصول لصورك لاختيار صورة وتعديلها.</string>
+    <key>NSPhotoLibraryAddUsageDescription</key><string>يحتاج NOVA PHOTO إلى حفظ الصور المعدلة في مكتبة الصور.</string>
+    <key>UISupportedInterfaceOrientations</key><array><string>UIInterfaceOrientationPortrait</string></array>
+</dict>
+</plist>
