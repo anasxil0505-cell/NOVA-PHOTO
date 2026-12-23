@@ -1,0 +1,35 @@
+name: Build NOVA PHOTO iOS IPA
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'ios/**'
+      - '.github/workflows/ios.yml'
+
+jobs:
+  build-ios:
+    runs-on: macos-15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Build for iPhone
+        run: |
+          xcodebuild -project ios/NOVAPHOTO/NOVAPHOTO.xcodeproj \
+            -scheme NOVAPHOTO \
+            -configuration Release \
+            -sdk iphoneos \
+            -derivedDataPath build/ios \
+            CODE_SIGNING_ALLOWED=NO build
+      - name: Package unsigned IPA
+        run: |
+          mkdir -p build/ipa/Payload
+          cp -R build/ios/Build/Products/Release-iphoneos/NOVAPHOTO.app build/ipa/Payload/
+          cd build/ipa
+          zip -r ../../NOVA-PHOTO-iOS-unsigned.ipa Payload
+      - name: Upload IPA
+        uses: actions/upload-artifact@v4
+        with:
+          name: NOVA-PHOTO-iOS-unsigned
+          path: NOVA-PHOTO-iOS-unsigned.ipa
+          if-no-files-found: error
